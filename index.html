@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>운명의 별 - 종합사주 & 명리학 운세 서비스</title>
+  <meta name="description" content="사주팔자, 오행, 궁합, 토정비결 등 종합 사주명리학 서비스. 정확한 AI 기반 분석으로 당신의 타고난 운명과 올해의 운세를 확인하세요." />
+  <meta property="og:title" content="운명의 별 - 종합사주 명리학" />
+  <meta property="og:description" content="사주팔자로 보는 당신의 운명. 연애운·재물운·건강운·직업운 완벽 분석." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- 별 배경 -->
+<div class="stars-layer" aria-hidden="true"></div>
+
+<!-- ===== 네비게이션 ===== -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="메인 네비게이션">
+  <a class="nav-logo" href="#home" aria-label="운명의 별 홈">
+    <div class="logo-icon" aria-hidden="true">☯</div>
+    <span class="logo-text">운명의 별</span>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#saju-form">사주 보기</a></li>
+    <li><a href="#services">서비스</a></li>
+    <li><a href="#features">특징</a></li>
+    <li><a href="#reviews">후기</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#saju-form" class="nav-cta">무료로 시작하기</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== 히어로 섹션 ===== -->
+<section id="home" aria-label="메인 히어로">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- 플로팅 한자 -->
+  <div class="floating-signs" aria-hidden="true" id="floating-signs"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✨ AI 기반 사주명리학 서비스</div>
+    <h1 class="hero-title">
+      당신의 사주팔자로 보는
+      <span class="highlight">운명의 흐름</span>
+    </h1>
+    <p class="hero-sub">
+      수천 년의 동양 역학과 현대 AI가 만났습니다.<br />
+      생년월일시 하나로 총운·연애·재물·건강·직업운을 한눈에.
+    </p>
+    <div class="hero-buttons">
+      <a href="#saju-form" class="btn-primary" id="hero-cta">
+        ☯ 무료 사주 보기
+      </a>
+      <a href="#services" class="btn-secondary">
+        서비스 살펴보기 →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" id="counter-user">0</div>
+        <div class="stat-label">누적 이용자</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="counter-review">0</div>
+        <div class="stat-label">만족 후기</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="counter-acc">0</div>
+        <div class="stat-label">적중률</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" onclick="document.getElementById('saju-form').scrollIntoView({behavior:'smooth'})" role="button" aria-label="아래로 스크롤">
+    <span>SCROLL</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ===== 사주 입력 폼 ===== -->
+<section id="saju-form" aria-label="사주 입력 폼">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ 사주 분석</div>
+      <h2 class="section-title">생년월일시로 보는<br /><span class="gold">나의 사주팔자</span></h2>
+      <p class="section-desc">정확한 분석을 위해 본인의 생년월일과 태어난 시간을 입력해 주세요.</p>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="form-intro">
+        <h3>🔮 사주 정보 입력</h3>
+        <p>양력 또는 음력 생년월일을 선택 후 입력하세요</p>
+      </div>
+
+      <form id="saju-input-form" novalidate>
+        <!-- 양음력 선택 -->
+        <div class="form-group" style="margin-bottom:24px;">
+          <label class="form-label">📅 달력 종류</label>
+          <div class="calendar-group">
+            <button type="button" class="calendar-btn active" data-cal="양력" id="cal-solar">양력 (陽曆)</button>
+            <button type="button" class="calendar-btn" data-cal="음력" id="cal-lunar">음력 (陰曆)</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <!-- 이름 -->
+          <div class="form-group">
+            <label class="form-label" for="input-name">👤 이름 (선택)</label>
+            <input type="text" id="input-name" class="form-input" placeholder="예: 홍길동" maxlength="10" autocomplete="off" />
+          </div>
+
+          <!-- 성별 -->
+          <div class="form-group">
+            <label class="form-label">⚥ 성별</label>
+            <div class="gender-group">
+              <label class="gender-option selected" id="gender-m" for="radio-m">
+                <input type="radio" id="radio-m" name="gender" value="남" checked />
+                <span class="gender-icon">♂</span>
+                <span class="gender-label">남성</span>
+              </label>
+              <label class="gender-option" id="gender-f" for="radio-f">
+                <input type="radio" id="radio-f" name="gender" value="여" />
+                <span class="gender-icon">♀</span>
+                <span class="gender-label">여성</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 생년 -->
+          <div class="form-group">
+            <label class="form-label" for="input-year">📆 태어난 해</label>
+            <div class="select-wrapper">
+              <select id="input-year" class="form-select" aria-label="출생 연도">
+                <option value="" disabled selected>연도 선택</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 생월 -->
+          <div class="form-group">
+            <label class="form-label" for="input-month">📆 태어난 월</label>
+            <div class="select-wrapper">
+              <select id="input-month" class="form-select" aria-label="출생 월">
+                <option value="" disabled selected>월 선택</option>
+                <option value="1">1월</option><option value="2">2월</option>
+                <option value="3">3월</option><option value="4">4월</option>
+                <option value="5">5월</option><option value="6">6월</option>
+                <option value="7">7월</option><option value="8">8월</option>
+                <option value="9">9월</option><option value="10">10월</option>
+                <option value="11">11월</option><option value="12">12월</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 생일 -->
+          <div class="form-group">
+            <label class="form-label" for="input-day">📆 태어난 일</label>
+            <div class="select-wrapper">
+              <select id="input-day" class="form-select" aria-label="출생 일">
+                <option value="" disabled selected>일 선택</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 생시 -->
+          <div class="form-group">
+            <label class="form-label" for="input-hour">🕐 태어난 시</label>
+            <div class="select-wrapper">
+              <select id="input-hour" class="form-select" aria-label="출생 시">
+                <option value="-1">모르는 경우</option>
+                <option value="23">子時 (자시) 23:00~00:59</option>
+                <option value="1">丑時 (축시) 01:00~02:59</option>
+                <option value="3">寅時 (인시) 03:00~04:59</option>
+                <option value="5">卯時 (묘시) 05:00~06:59</option>
+                <option value="7">辰時 (진시) 07:00~08:59</option>
+                <option value="9">巳時 (사시) 09:00~10:59</option>
+                <option value="11">午時 (오시) 11:00~12:59</option>
+                <option value="13">未時 (미시) 13:00~14:59</option>
+                <option value="15">申時 (신시) 15:00~16:59</option>
+                <option value="17">酉時 (유시) 17:00~18:59</option>
+                <option value="19">戌時 (술시) 19:00~20:59</option>
+                <option value="21">亥時 (해시) 21:00~22:59</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 제출 -->
+        <div class="form-submit">
+          <button type="submit" class="btn-saju" id="saju-submit">
+            <span class="btn-icon" aria-hidden="true">☯</span>
+            나의 사주팔자 분석하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 분석 결과 섹션 ===== -->
+<section id="result-section" aria-label="사주 분석 결과" aria-live="polite">
+  <div class="container">
+    <div class="result-header">
+      <div class="result-name-badge" id="result-name-badge">🌟 분석 완료</div>
+      <h2 class="section-title" id="result-main-title">사주팔자 종합 분석 결과</h2>
+      <p class="section-desc" id="result-sub-desc">타고난 기운과 올해의 흐름을 확인하세요</p>
+    </div>
+
+    <!-- 천간 지지 사주팔자 차트 -->
+    <div class="sajuchart-wrap reveal">
+      <div class="sajuchart-title">✦ 사주팔자 (四柱八字)</div>
+      <div class="sajuchart" id="saju-chart" role="table" aria-label="사주팔자 차트">
+        <!-- JS로 채움 -->
+      </div>
+    </div>
+
+    <!-- 오행 분포 -->
+    <div class="ohang-section reveal">
+      <div class="ohang-title">🌿 오행 (五行) 분포</div>
+      <div class="ohang-bars" id="ohang-bars">
+        <!-- JS로 채움 -->
+      </div>
+    </div>
+
+    <!-- 운세 카드 -->
+    <div class="fortune-cards" id="fortune-cards">
+      <!-- JS로 채움 -->
+    </div>
+
+    <!-- 총운 분석 -->
+    <div class="overall-card reveal" id="overall-card">
+      <!-- JS로 채움 -->
+    </div>
+
+    <!-- 월별 운세 -->
+    <div class="monthly-section reveal">
+      <div class="monthly-title">📅 2026년 월별 운세 흐름</div>
+      <div class="monthly-grid" id="monthly-grid">
+        <!-- JS로 채움 -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 특징 섹션 ===== -->
+<section id="features" aria-label="서비스 특징">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ 왜 운명의 별인가</div>
+      <h2 class="section-title">정확하고 <span class="gold">깊이 있는</span> 분석</h2>
+      <p class="section-desc">수천 년 동양 철학의 지혜를 현대 기술로 재해석합니다</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap">🤖</div>
+        <h3 class="feature-title">AI 명리 분석</h3>
+        <p class="feature-desc">최신 AI 기술과 방대한 명리학 데이터베이스를 결합해 개인 맞춤형 분석을 제공합니다.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap">📚</div>
+        <h3 class="feature-title">정통 사주명리</h3>
+        <p class="feature-desc">자평명리, 격국이론, 용신론을 기반으로 한 전문가 수준의 정통 명리학 분석입니다.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap">🔄</div>
+        <h3 class="feature-title">실시간 운세</h3>
+        <p class="feature-desc">연운·월운·일운을 실시간으로 확인하고 중요한 날을 미리 파악하세요.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap">🔒</div>
+        <h3 class="feature-title">개인정보 보호</h3>
+        <p class="feature-desc">입력한 생년월일 정보는 결과 계산 후 즉시 삭제되며 일절 저장되지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 서비스 섹션 ===== -->
+<section id="services" aria-label="서비스 종류">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ 서비스</div>
+      <h2 class="section-title">다양한 <span class="gold">운세 서비스</span></h2>
+      <p class="section-desc">나에게 필요한 운세를 골라 심층 분석을 받아보세요</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-badge badge-free">무료</div>
+        <div class="service-icon">☯</div>
+        <h3 class="service-name">종합 사주팔자</h3>
+        <p class="service-desc">생년월일시로 보는 사주팔자 기본 분석. 오행 분포, 일간 분석, 총운 요약까지 무료로 제공합니다.</p>
+        <a href="#saju-form" class="service-link">분석 시작하기 →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-badge badge-popular">인기</div>
+        <div class="service-icon">💞</div>
+        <h3 class="service-name">궁합 분석</h3>
+        <p class="service-desc">두 사람의 사주를 비교해 오행의 조화, 연애 궁합, 부부 궁합, 인연 깊이를 분석합니다.</p>
+        <a href="#saju-form" class="service-link">궁합 보기 →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-badge badge-premium">프리미엄</div>
+        <div class="service-icon">📜</div>
+        <h3 class="service-name">토정비결</h3>
+        <p class="service-desc">조선시대 이지함의 토정비결을 현대적으로 재해석. 올해 12달의 흐름을 상세히 풀어드립니다.</p>
+        <a href="#saju-form" class="service-link">토정비결 보기 →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-badge badge-new">NEW</div>
+        <div class="service-icon">🌙</div>
+        <h3 class="service-name">오늘의 운세</h3>
+        <p class="service-desc">매일 자정 업데이트되는 일일 운세. 오늘 하루의 길한 방향, 색상, 숫자, 주의사항을 확인하세요.</p>
+        <a href="#saju-form" class="service-link">오늘 운세 →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-badge badge-popular">인기</div>
+        <div class="service-icon">🌅</div>
+        <h3 class="service-name">신년 운세</h3>
+        <p class="service-desc">2026 병오년(丙午年) 신년 운세. 올해 나의 행운 키워드와 조심해야 할 시기를 미리 파악하세요.</p>
+        <a href="#saju-form" class="service-link">신년운세 →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-badge badge-premium">프리미엄</div>
+        <div class="service-icon">💼</div>
+        <h3 class="service-name">직업·진로 분석</h3>
+        <p class="service-desc">사주로 보는 천직(天職). 적성에 맞는 직업, 창업 여부, 이직·해외 가능성까지 상세 분석합니다.</p>
+        <a href="#saju-form" class="service-link">진로 분석 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 리뷰 섹션 ===== -->
+<section id="reviews" aria-label="이용 후기">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ 이용 후기</div>
+      <h2 class="section-title">실제 이용자의 <span class="gold">진짜 후기</span></h2>
+      <p class="section-desc">수십만 명이 경험한 운명의 별 서비스</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="review-quote">"소름 돋을 정도로 맞아요"</div>
+        <p class="review-text">사주 분석을 반신반의하며 봤는데, 제 성격과 올해 겪을 변화가 너무 정확해서 충격받았어요. 특히 직업운 부분이 딱 맞았습니다.</p>
+        <div class="review-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <div class="author-name">김지* (38세, 서울)</div>
+            <div class="author-date">2026.02.14</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="review-quote">"궁합이 진짜 신기했어요"</div>
+        <p class="review-text">남자친구랑 궁합을 봤는데, 우리 둘의 장단점을 정말 잘 짚어줬어요. 앞으로 조심해야 할 점도 알게 됐고 더 이해하게 됐습니다.</p>
+        <div class="review-author">
+          <div class="author-avatar">👩‍🦰</div>
+          <div>
+            <div class="author-name">이하* (29세, 부산)</div>
+            <div class="author-date">2026.01.28</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+        </div>
+        <div class="review-quote">"인생 최고의 사주 서비스"</div>
+        <p class="review-text">10년째 여러 사주 서비스를 써봤는데 여기가 제일 설명이 자세해요. 오행 분석이나 월별 운세가 특히 유용했습니다. 매년 이용할 것 같아요.</p>
+        <div class="review-author">
+          <div class="author-avatar">👨</div>
+          <div>
+            <div class="author-name">박민* (45세, 대전)</div>
+            <div class="author-date">2025.12.03</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" aria-label="자주 묻는 질문">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ FAQ</div>
+      <h2 class="section-title">자주 묻는 <span class="gold">질문</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          사주 분석은 정말 무료인가요?
+          <div class="faq-chevron" aria-hidden="true">▾</div>
+        </div>
+        <div class="faq-answer" hidden>
+          <p>기본 사주팔자 분석은 완전 무료입니다. 오행 분포, 총운, 연애·재물·건강·직업의 4대 운세를 무료로 확인하실 수 있습니다. 더 깊은 분석(궁합, 토정비결, 상세 연월일 운세)은 프리미엄 서비스로 제공됩니다.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          태어난 시간을 모르면 분석이 불가능한가요?
+          <div class="faq-chevron" aria-hidden="true">▾</div>
+        </div>
+        <div class="faq-answer" hidden>
+          <p>태어난 시간(시주)을 모르셔도 연·월·일 삼주(三柱)를 기반으로 분석이 가능합니다. 단, 시주까지 알면 사주팔자가 완성되어 더욱 정확한 결과를 얻으실 수 있습니다. 시주 선택 칸에서 '모르는 경우'를 선택해 주세요.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          음력 생일도 입력할 수 있나요?
+          <div class="faq-chevron" aria-hidden="true">▾</div>
+        </div>
+        <div class="faq-answer" hidden>
+          <p>네, 양력과 음력 모두 선택 가능합니다. 폼 상단의 달력 종류에서 음력을 선택하시면 자동으로 양력으로 변환하여 분석합니다. 윤달이 있는 경우도 자동 처리됩니다.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          개인정보는 어떻게 처리되나요?
+          <div class="faq-chevron" aria-hidden="true">▾</div>
+        </div>
+        <div class="faq-answer" hidden>
+          <p>입력하신 생년월일시, 이름 정보는 사주 계산에만 사용되며, 분석이 완료되면 서버에 별도로 저장되지 않습니다. 모든 분석은 브라우저 내에서 처리되며 외부로 전송되는 정보는 없습니다.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+          결과를 저장하거나 공유할 수 있나요?
+          <div class="faq-chevron" aria-hidden="true">▾</div>
+        </div>
+        <div class="faq-answer" hidden>
+          <p>결과 페이지에서 '결과 저장' 버튼을 누르면 PDF로 저장하거나 카카오톡, 링크 복사 등을 통해 지인과 공유하실 수 있습니다. 공유 링크는 24시간 후 자동 만료됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA 배너 ===== -->
+<section id="cta-band" aria-label="사주 보기 시작">
+  <div class="cta-title reveal">지금 바로 당신의 운명을 확인하세요 ✨</div>
+  <p class="cta-sub reveal">수십만 명이 선택한 정확한 사주명리 분석, 완전 무료로 시작하세요.</p>
+  <a href="#saju-form" class="btn-primary reveal" style="display:inline-flex;">
+    ☯ 무료 사주 보기
+  </a>
+</section>
+
+<!-- ===== 푸터 ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <div class="logo-icon" style="width:32px;height:32px;font-size:15px;">☯</div>
+          <span class="logo-text">운명의 별</span>
+        </div>
+        <p>수천 년 동양 철학의 지혜를<br />현대 AI 기술로 재해석한<br />종합 사주명리학 서비스</p>
+      </div>
+      <div class="footer-col">
+        <h4>서비스</h4>
+        <ul>
+          <li><a href="#saju-form">종합 사주팔자</a></li>
+          <li><a href="#services">궁합 분석</a></li>
+          <li><a href="#services">토정비결</a></li>
+          <li><a href="#services">오늘의 운세</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>안내</h4>
+        <ul>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#features">서비스 소개</a></li>
+          <li><a href="#reviews">이용 후기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>정책</h4>
+        <ul>
+          <li><a href="#">개인정보 처리방침</a></li>
+          <li><a href="#">이용약관</a></li>
+          <li><a href="#">운세 고지</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 운명의 별. All rights reserved. | 본 서비스의 운세 결과는 참고용이며 절대적 기준이 아닙니다.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" aria-label="카카오톡">💬</a>
+        <a class="social-btn" href="#" aria-label="인스타그램">📷</a>
+        <a class="social-btn" href="#" aria-label="유튜브">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 분석 중 모달 ===== -->
+<div class="modal-overlay" id="loading-modal" role="dialog" aria-modal="true" aria-label="사주 분석 중">
+  <div class="modal-box">
+    <div class="modal-icon">☯</div>
+    <h2 class="modal-title">사주 분석 중</h2>
+    <p class="modal-desc" id="modal-desc">생년월일의 천간과 지지를 계산하고<br />운명의 기운을 읽고 있습니다...</p>
+    <div class="modal-progress"><div class="modal-progress-bar" id="modal-bar"></div></div>
+    <div class="modal-step" id="modal-step">오행 기운 분석 중...</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

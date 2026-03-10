@@ -1,0 +1,5 @@
+# GitHub Pages 배포를 위한 Git 설정 파일
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
